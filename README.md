@@ -1,73 +1,178 @@
-# React + TypeScript + Vite
+# Photo Checker 📷
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web application to detect duplicate and similar images in Word documents (.docx).
 
-Currently, two official plugins are available:
+Aplikasi web untuk mendeteksi gambar duplikat dan serupa dalam dokumen Word (.docx).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🌐 Languages / Bahasa
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [English](#english)
+- [Bahasa Indonesia](#bahasa-indonesia)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# English
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📋 Description
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Photo Checker is a browser-based tool that helps you find duplicate or similar images within Microsoft Word documents. It's useful for:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Document auditing** - Detect copy-pasted images
+- **Quality control** - Find unintentional duplicate images
+- **File optimization** - Identify redundant images
+
+## ⚙️ How It Works
+
+### 1. Image Extraction
+The application reads `.docx` files (which are actually ZIP archives) and:
+- Parses `word/document.xml` to find ALL image references (including duplicates)
+- Extracts images from `word/media/` folder
+- Maps each image reference to its position in the document
+
+### 2. Duplicate Detection
+
+**Exact Duplicates (Hash-based)**
+- Generates SHA-256 hash for each image
+- Images with identical hashes are exact copies (copy-paste)
+
+**Similar Images (Perceptual)**
+- Resizes images to 32x32 pixels
+- Compares pixel data between images
+- Calculates similarity percentage (adjustable threshold)
+
+### 3. Position Tracking
+- **Image Order**: Accurate position (1st, 2nd, 3rd image in document)
+- **Page Estimate**: Approximation based on explicit page breaks (may not be accurate)
+
+## 🚀 Usage
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd PhotoChecker
+
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Using the Application
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. **Open the app** at `http://localhost:5173`
+2. **Adjust sensitivity** (50-99%) - Higher = stricter similarity detection
+3. **Upload a Word file** (.docx) via drag & drop or file picker
+4. **View results**:
+   - Total images found
+   - Unique images count
+   - Duplicate groups (exact and similar)
+   - All images gallery
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Understanding Results
+
+| Badge | Meaning |
+|-------|---------|
+| 🟢 **Original** | First occurrence of the image |
+| 🔴 **Duplicate** | Copy of an existing image |
+| 🔵 **#N** | Image position in document order |
+
+## 🛠️ Tech Stack
+
+- **React 18** + TypeScript
+- **Vite** - Build tool
+- **Tailwind CSS** - Styling
+- **JSZip** - Parse .docx files
+- **Web Crypto API** - SHA-256 hashing
+
+---
+
+# Bahasa Indonesia
+
+## 📋 Deskripsi
+
+Photo Checker adalah aplikasi berbasis browser untuk menemukan gambar duplikat atau serupa dalam dokumen Microsoft Word. Berguna untuk:
+
+- **Audit dokumen** - Mendeteksi gambar copy-paste
+- **Kontrol kualitas** - Menemukan gambar duplikat yang tidak disengaja
+- **Optimasi file** - Mengidentifikasi gambar yang redundan
+
+## ⚙️ Cara Kerja
+
+### 1. Ekstraksi Gambar
+Aplikasi membaca file `.docx` (yang sebenarnya adalah arsip ZIP) dan:
+- Parsing `word/document.xml` untuk menemukan SEMUA referensi gambar (termasuk duplikat)
+- Mengekstrak gambar dari folder `word/media/`
+- Memetakan setiap referensi gambar ke posisinya dalam dokumen
+
+### 2. Deteksi Duplikat
+
+**Duplikat Exact (Berbasis Hash)**
+- Menghasilkan hash SHA-256 untuk setiap gambar
+- Gambar dengan hash identik adalah salinan persis (copy-paste)
+
+**Gambar Serupa (Perceptual)**
+- Mengubah ukuran gambar menjadi 32x32 piksel
+- Membandingkan data piksel antar gambar
+- Menghitung persentase kemiripan (threshold dapat disesuaikan)
+
+### 3. Pelacakan Posisi
+- **Urutan Gambar**: Posisi akurat (gambar ke-1, ke-2, ke-3 dalam dokumen)
+- **Perkiraan Halaman**: Estimasi berdasarkan page break eksplisit (mungkin tidak akurat)
+
+## 🚀 Penggunaan
+
+### Instalasi
+
+```bash
+# Clone repository
+git clone <repository-url>
+cd PhotoChecker
+
+# Install dependencies
+npm install
+
+# Jalankan server development
+npm run dev
 ```
+
+### Menggunakan Aplikasi
+
+1. **Buka aplikasi** di `http://localhost:5173`
+2. **Atur sensitivitas** (50-99%) - Semakin tinggi = deteksi kemiripan semakin ketat
+3. **Upload file Word** (.docx) via drag & drop atau file picker
+4. **Lihat hasil**:
+   - Total gambar ditemukan
+   - Jumlah gambar unik
+   - Grup duplikat (exact dan serupa)
+   - Galeri semua gambar
+
+### Memahami Hasil
+
+| Badge | Arti |
+|-------|------|
+| 🟢 **Asli** | Kemunculan pertama gambar |
+| 🔴 **Duplikat** | Salinan dari gambar yang sudah ada |
+| 🔵 **#N** | Posisi gambar dalam urutan dokumen |
+
+## 🛠️ Tech Stack
+
+- **React 18** + TypeScript
+- **Vite** - Build tool
+- **Tailwind CSS** - Styling
+- **JSZip** - Parsing file .docx
+- **Web Crypto API** - Hashing SHA-256
+
+---
+
+## 📄 License
+
+MIT License
+
+## 👤 Author
+
+Created with ❤️
